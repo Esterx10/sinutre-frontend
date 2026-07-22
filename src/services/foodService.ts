@@ -13,7 +13,6 @@ export async function createFood(
     '/foods',
     food,
   );
-
   return response.data;
 }
 
@@ -25,7 +24,20 @@ export async function searchFoods(
       search,
     },
   });
-
  return response.data;
+}
 
+export async function deleteFood(id: number) {
+  await api.delete(`/foods/${id}`);
+}
+
+export async function updateFood(
+  id: number,
+  food: Omit<Food, 'id'>,
+) {
+  const response = await api.patch(
+    `/foods/${id}`,
+    food,
+  );
+  return response.data;
 }

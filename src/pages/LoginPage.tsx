@@ -3,7 +3,7 @@ import { GithubLogo } from '@phosphor-icons/react';
 import { API_URL } from '@/lib/api';
 
 // Cores extraídas do SVG do protótipo
-const GREEN = '#00C68F';
+const GREEN = '#8038D1';
 const BG = '#FBFBFB';
 const TEXT_DARK = '#1F2937';
 const TEXT_MUTED = '#727272';
@@ -20,13 +20,13 @@ export function LoginPage() {
         className="hidden md:block relative min-h-screen w-full overflow-hidden"
         style={{ backgroundColor: BG }}
       >
-        {/* Painel verde (≈28% da largura, do protótipo) */}
+        {/* Painel roxo (≈28% da largura, do protótipo) */}
         <div
           className="absolute inset-y-0 left-0 w-[28%]"
           style={{ backgroundColor: GREEN }}
         />
 
-        {/* Marca SiNutre — topo da área branca, alinhada à esquerda (logo após o painel verde) */}
+        {/* Marca SiNutre — topo da área branca, alinhada à esquerda (logo após o painel roxo) */}
         <h1
           className="absolute top-10 left-[30%] lg:top-12 z-20 text-5xl lg:text-6xl font-extrabold tracking-tight"
           style={{ color: GREEN }}
@@ -34,7 +34,7 @@ export function LoginPage() {
           SiNutre
         </h1>
 
-        {/* Prato com pílulas — sobrepõe a borda verde/branca (vai de 0% a ≈44%) */}
+        {/* Prato com pílulas — sobrepõe a borda roxa/branca (vai de 0% a ≈44%) */}
         <div
           className="absolute z-10 left-0 -translate-y-1/2"
           style={{ top: '57%', width: '44%' }}

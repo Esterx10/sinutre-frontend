@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Plus } from '@phosphor-icons/react';
-
+import { Plus, Trash, PencilSimple } from '@phosphor-icons/react';
 import { SimpleHeader } from '@/components/layout/SimpleHeader';
 import { AddFoodModal } from '@/components/modal/AddFoodModal';
-
-import { getFoods } from '@/services/foodService';
+import { getFoods, deleteFood } from '@/services/foodService';
 import type { Food } from '@/types/food';
 
 const MODAL_ID = 'create-food-modal';
@@ -12,6 +10,8 @@ const MODAL_ID = 'create-food-modal';
 export function DietFoodPage() {
   const [foods, setFoods] = useState<Food[]>([]);
   const [loading, setLoading] = useState(true);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [editingFood, setEditingFood] = useState<Food | null>(null);
 
   async function loadFoods() {
     try {
@@ -19,6 +19,44 @@ export function DietFoodPage() {
       setFoods(data);
     } finally {
       setLoading(false);
+    }
+  }
+
+  function openCreateModal() {
+    setEditingFood(null);
+    (
+      document.getElementById(MODAL_ID) as HTMLDialogElement
+    )?.showModal();
+  }
+
+  function openEditModal(food: Food) {
+    setEditingFood(food);
+    (
+      document.getElementById(MODAL_ID) as HTMLDialogElement
+    )?.showModal();
+  }
+
+  async function handleDelete(food: Food) {
+    const confirmed = window.confirm(
+      `Excluir "${food.name}"? Essa ação não pode ser desfeita.`,
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      setDeletingId(food.id);
+      await deleteFood(food.id);
+      await loadFoods();
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível excluir o alimento.';
+      alert(message);
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -32,7 +70,6 @@ export function DietFoodPage() {
         title="Dieta"
         subtitle="Gerencie seus alimentos"
       />
-
       {loading ? (
         <p>Carregando...</p>
       ) : (
@@ -43,23 +80,43 @@ export function DietFoodPage() {
               className="card bg-base-100 shadow-sm"
             >
               <div className="card-body">
-                <h2 className="card-title">
-                  {food.name}
-                </h2>
+                <div className="flex items-start justify-between gap-4">
+                  <h2 className="card-title">
+                    {food.name}
+                  </h2>
+
+                  <div className="flex gap-1">
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => openEditModal(food)}
+                    >
+                      <PencilSimple size={18} />
+                      Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm text-error"
+                      disabled={deletingId === food.id}
+                      onClick={() => handleDelete(food)}
+                    >
+                      <Trash size={18} />
+                      {deletingId === food.id ? 'Excluindo...' : 'Excluir'}
+                    </button>
+                  </div>
+                </div>
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
                   <span>
                     🔥 {food.caloriesPer100g} kcal
                   </span>
-
                   <span>
                     🍞 {food.carbsPer100g} g
                   </span>
-
                   <span>
                     🍗 {food.proteinPer100g} g
                   </span>
-
                   <span>
                     🥑 {food.fatPer100g} g
                   </span>
@@ -69,23 +126,16 @@ export function DietFoodPage() {
           ))}
         </div>
       )}
-
       <button
         className="btn btn-primary btn-circle btn-lg fixed bottom-6 right-6 shadow-lg z-50"
-        onClick={() =>
-          (
-            document.getElementById(
-              MODAL_ID,
-            ) as HTMLDialogElement
-          )?.showModal()
-        }
+        onClick={openCreateModal}
       >
         <Plus size={24} weight="bold" />
       </button>
-
       <AddFoodModal
         modalId={MODAL_ID}
         onCreated={loadFoods}
+        food={editingFood}
       />
     </div>
   );
