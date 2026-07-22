@@ -3,7 +3,7 @@
 Dashboard de nutrição em React, parte do sistema **SiNutre — Sistema de Ingestão de Macronutrientes**, desenvolvido para a disciplina de ADS (Análise e Desenvolvimento de Sistemas) — IFPI.
 
 🔗 **Produção:** _(em breve)_
-🔗 **Repositório do backend:** _(cole aqui o link do repositório sinutre-back)_
+🔗 **Repositório do backend:** https://github.com/Esterx10/sinutre-backend
 
 ## Stack
 
